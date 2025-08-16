@@ -1,0 +1,5 @@
+SQL = Banco de dados Relacional
+NoSQL = Banco de dados não Relacional
+
+
+Mongo conecta na porta 27017
