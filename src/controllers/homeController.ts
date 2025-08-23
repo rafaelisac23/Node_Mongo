@@ -102,9 +102,13 @@ export const home = async (req: Request, res: Response) => {
   //await User.findOneAndDelete({ email: "mona@paris.org" });
 
   //quando tem o usuario em mãos
-  let user = await User.findOne({ email: "paulo@hotmail.com" });
+  let paulo = await User.findOne({ email: "paulo@hotmail.com" });
+
+  if (paulo) {
+    await paulo.deleteOne();
+  }
 
   let users = await User.find().sort({ "name.firstName": 1 });
 
-  res.render("pages/home", users);
+  res.render("pages/home", { users });
 };

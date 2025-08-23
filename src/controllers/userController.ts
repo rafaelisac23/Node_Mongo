@@ -56,3 +56,28 @@ export const addUserAction = async (req: Request, res: Response) => {
     console.log("Error:", err);
   }
 };
+
+export const incrementAgeAction = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    let user = await User.findById(id);
+    if (!user) {
+      return res
+        .status(404)
+        .json({ error: "Falha ao encontrar o id desse usuário" });
+    }
+
+    let age = user.age + 1;
+
+    user.age = age;
+    await user.save();
+
+    res.redirect("/");
+  } catch (err) {
+    if (err instanceof Error) {
+      res.status(400).json({ error: err.message });
+    } else {
+      res.status(500).json({ error: "Erro inesperado" });
+    }
+  }
+};
